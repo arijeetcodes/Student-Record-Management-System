@@ -25,7 +25,7 @@ def add_student():
 
     if student_id in students: 
         #checking whether the entered ID already exists in the dictionary
-        print("Student ID already exists!")
+        print("\nStudent ID already exists!")
         return
     
     #creating variables to take the values for our dictionary
@@ -103,6 +103,91 @@ def search_student():
         print("\nStudent not found!")
 
 """
+Sample Update Function:
+Enter Student ID to update: 101
+
+Student Found!
+
+Student ID : 101
+Name       : Alice
+Age        : 20
+Department : CSE
+Semester   : 3
+
+What would you like to update?
+
+1. Name
+2. Age
+3. Department
+4. Semester
+5. Cancel
+
+Enter choice: 2
+
+Enter new age: 21
+
+Student updated successfully!
+"""
+
+def update_student():
+    student_id = int(input("\nEnter Student ID to Update: "))
+
+    if student_id not in students:
+        print("\nStudent not found!")
+        print("\nBack to Main Menu")
+        return
+    
+    print("\nStudent Found!")
+    display_student(student_id, students[student_id])
+
+    while True:
+        print("\nWhat would you like to Update?")
+        print("1. Name")
+        print("2. Age")
+        print("3. Stream")
+        print("4. Branch")
+        print("5. Year")
+        print("6. Sem")
+        print("7. Exit")
+
+        choice = input("\nEnter Your Choice: ")
+
+        if choice == "1":
+            students[student_id]["Name"] = input("Enter New Name: ")
+            print("Name updated successfully")
+
+        elif choice == "2":
+            students[student_id]["Age"] = int(input("Enter New Age: "))
+            print("Age updated successfully")
+    
+        elif choice == "3":
+            students[student_id]["Stream"] = input("Enter New Stream: ")
+            print("Stream updated successfully")
+    
+        elif choice == "4":
+            students[student_id]["Branch"] = input("Enter New Branch: ")
+            print("Branch updated successfully")
+    
+        elif choice == "5":
+            students[student_id]["Year"] = int(input("Enter New Year: "))
+            print("Year updated successfully")
+    
+        elif choice == "6":
+            students[student_id]["Sem"] = int(input("Enter New Sem: "))
+            print("Sem updated successfully")
+
+        elif choice == "7":
+            print("\nUpdate Cancelled")
+            print("Back to Main Menu")
+            return
+    
+        else:
+            print("\nInvalid choice! Please Try Again!")
+
+        print("\nUpdated Student Details: ")
+        display_student(student_id, students[student_id])
+
+"""
 Sample Menu:
 ========== Student Record Management ==========
 
@@ -123,7 +208,8 @@ def menu():
         print("1. Add Student")
         print("2. View Student")
         print("3. Search Student")
-        print("4. Exit")
+        print("4. Update Student")
+        print("5. Exit")
 
         choice = input("\nEnter Your Choice: ")
 
@@ -137,6 +223,9 @@ def menu():
             search_student()
         
         elif choice == "4":
+            update_student()
+        
+        elif choice == "5":
             print("\nThank You for using Student Record Management System!")
             break
         
