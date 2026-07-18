@@ -89,7 +89,40 @@ def view_students():
         print(f"Sem       : {details["Sem"]}")
         print("-" * 33)
 
-add_student()
-add_student()
+"""
+Sample Menu:
+========== Student Record Management ==========
 
-view_students()
+1. Add Student
+2. View Students
+3. Exit
+
+Enter your choice:
+"""
+
+def menu():
+    while True:
+        #creates an infinite loop until break
+        print("\n" + "=" * 44)
+        print("         Student Record Management")
+        print("=" * 44)
+        print("1. Add Student")
+        print("2. View Student")
+        print("3. Exit")
+
+        choice = input("\nEnter Your Choice: ")
+
+        if choice == "1":
+            add_student()
+
+        elif choice == "2":
+            view_students()
+
+        elif choice == "3":
+            print("\nThank You for using Student Record Management System!")
+            break
+        
+        else:
+            print("\nInvalid choice! Please Try Again!")
+
+menu()
