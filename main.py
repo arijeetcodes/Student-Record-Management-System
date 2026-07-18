@@ -129,7 +129,7 @@ Enter new age: 21
 Student updated successfully!
 """
 
-def update_student():
+def update_record():
     student_id = int(input("\nEnter Student ID to Update: "))
 
     if student_id not in students:
@@ -188,13 +188,52 @@ def update_student():
         display_student(student_id, students[student_id])
 
 """
+Delete Sample:
+Enter Student ID to delete: 101
+
+Student Found!
+
+Student ID : 101
+Name       : Alice
+Age        : 20
+Department : CSE
+Semester   : 3
+
+Are you sure you want to delete this student? (y/n): y
+
+Student deleted successfully!
+"""
+
+def delete_record():
+    student_id = int(input("\nEnter Student ID to Delete: "))
+
+    if student_id not in students:
+        print("\nStudent Not Found!")
+        return
+    
+    print("\nStudent Found!")
+    display_student(student_id, students[student_id])
+
+    while True:
+        confirm = input("\nAre you sure you want to DELETE this record? (Y/N): ").upper()
+
+        if confirm == "Y":
+            del students[student_id]
+            print("\nRecord Deleted Successfully")
+            break
+        elif confirm == "N":
+            print("\nDeletion Cancelled")
+            break
+        else:
+            print("Please Enter only 'Y' or 'N'.")
+
+"""
 Sample Menu:
 ========== Student Record Management ==========
 
 1. Add Student
 2. View Students
-3. Search Student
-4. Exit
+3. Exit
 
 Enter your choice:
 """
@@ -208,8 +247,9 @@ def menu():
         print("1. Add Student")
         print("2. View Student")
         print("3. Search Student")
-        print("4. Update Student")
-        print("5. Exit")
+        print("4. Update Record")
+        print("5. Delete Record")
+        print("6. Exit")
 
         choice = input("\nEnter Your Choice: ")
 
@@ -223,9 +263,12 @@ def menu():
             search_student()
         
         elif choice == "4":
-            update_student()
-        
+            update_record()
+
         elif choice == "5":
+            delete_record()
+        
+        elif choice == "6":
             print("\nThank You for using Student Record Management System!")
             break
         
