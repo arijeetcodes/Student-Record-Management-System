@@ -7,44 +7,22 @@ def save_data():
     with open("students.json", "w") as file:
         json.dump(students, file, indent=4)
 
-"""
-- "open()" is a built-in Python function used to open a file for reading, writing, or appending.
-- "students.json" is the filename. When opened in "w" (write) mode, Python creates it if it doesn't exist. If it already exists, its previous contents are overwritten.
-- using "with" feature python automatically closes the file when you're done - even if an error occurs, hence safer and cleaner.
-- "as file" creates a variable named file that refers to the opened file object.
-- "json.dump" converts the Python dictionary into JSON-formatted text and writes that text into the "file" which represents the opened file "students.json"
-- JSON always stores object keys as strings
-- json.dump(object to save(source object), file to write into(destination file), spacing)
-"""
-
 def load_data():
     global students
 
     try:
+        print("\nLoading Records...")
+
         with open("students.json", "r") as file:
             students = json.load(file)
 
         students = {int(k): v for k, v in students.items()}
 
+        print(f"\n{len(students)} student record(s) loaded successfully")
+
     except FileNotFoundError:
         students = {}
-
-"""
-- "load_data" function reads the contents of students.json, converts the JSON data into a Python dictionary, and stores it in the global students variable.
-- "students = {}" is called a global variable because it exists outside all functions.
-- "global students" is called because the dictionary exist outside of all the functions, because otherwise it would have been treated a different variable if within the load_data function.
-- global students tells Python that we want to use and modify the existing students variable instead of creating a new local variable inside load_data().
-- "try" means Try executing this block. If a matching exception occurs, jump to the corresponding except block instead of terminating the program.
-- "open()" is a built-in Python function used to open a file for reading, writing, or appending.
-- using "with" feature python automatically closes the file when you're done - even if an error occurs, hence safer and cleaner.
-- "students.json" is the filename, open in "r"(read) mode.
-- "students = json.load(file)" converts JSON-formatted text into the corresponding Python data types except key because JSON object keys are always strings, which is again a problem as student_id is needed in integer format.
-- "students = {int(k): v for k, v in students.items()}" is called a dictionary comprehension.
-- "students.items()" produces key-value pairs.
-- "for k, v in students.items()" loops and during each iteration, k receives one key and v receives the corresponding value.
-- "int(k)" converts every key from string to integer, it creates a new dictionary with integer keys and then assigns that new dictionary back to students.
-- "except FileNotFoundError:" only runs if Python cannot find "students.json", so Python jumps directly to "students = {}"
-"""
+        print("\nNo existing records found! Starting with an empty database!")
 
 def add_student(): 
     #creating add_student() function
@@ -224,7 +202,7 @@ def menu():
             delete_record()
         
         elif choice == "6":
-            print("\nThank You for using Student Record Management System!")
+            print("\nThank You for using Student Record Management System!\n")
             break
         
         else:
