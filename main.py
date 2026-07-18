@@ -69,6 +69,17 @@ Semester   : 2
 ----------------------------
 """
 
+def display_student(student_id, details):
+    print(f"\nStudent ID: {student_id}")
+    print(f"Name      : {details["Name"]}")
+    print(f"Age       : {details["Age"]}")
+    print(f"Stream    : {details["Stream"]}")
+    print(f"Branch    : {details["Branch"]}")
+    print(f"Year      : {details["Year"]}")
+    print(f"Sem       : {details["Sem"]}")
+    print("-" * 33)
+#we are creating a new function (helper function) to avoid code reuse
+
 def view_students():
     if not students:
         #checks if the dictionary is empty
@@ -80,14 +91,16 @@ def view_students():
     print("=" * 33)
 
     for student_id, details in students.items():
-        print(f"Student ID: {student_id}")
-        print(f"Name      : {details["Name"]}")
-        print(f"Age       : {details["Age"]}")
-        print(f"Stream    : {details["Stream"]}")
-        print(f"Branch    : {details["Branch"]}")
-        print(f"Year      : {details["Year"]}")
-        print(f"Sem       : {details["Sem"]}")
-        print("-" * 33)
+        display_student(student_id, details)
+
+def search_student():
+    student_id = int(input("\nEnter Student ID to search: "))
+
+    if student_id in students:
+        print("\nStudent Found!")
+        display_student(student_id, students[student_id])
+    else:
+        print("\nStudent not found!")
 
 """
 Sample Menu:
@@ -95,7 +108,8 @@ Sample Menu:
 
 1. Add Student
 2. View Students
-3. Exit
+3. Search Student
+4. Exit
 
 Enter your choice:
 """
@@ -108,7 +122,8 @@ def menu():
         print("=" * 44)
         print("1. Add Student")
         print("2. View Student")
-        print("3. Exit")
+        print("3. Search Student")
+        print("4. Exit")
 
         choice = input("\nEnter Your Choice: ")
 
@@ -119,6 +134,9 @@ def menu():
             view_students()
 
         elif choice == "3":
+            search_student()
+        
+        elif choice == "4":
             print("\nThank You for using Student Record Management System!")
             break
         
