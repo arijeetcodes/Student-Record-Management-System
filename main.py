@@ -1,7 +1,6 @@
 import json
 
 students = {}
-#creates an empty dictionary to store all student records
 
 def save_data():
     with open("students.json", "w") as file:
@@ -24,78 +23,69 @@ def load_data():
         students = {}
         print("\nNo existing records found! Starting with an empty database!")
 
+def get_int(prompt, min_value, max_value):
+    while True:
+        try:
+            value = int(input(prompt))
+
+            if min_value <= value <= max_value:
+                return value
+            
+            print(f"Enter a value between {min_value} and {max_value}.")
+
+        except ValueError:
+            print(f"Please Enter a Valid Input")
+
+def get_float(prompt, min_value, max_value):
+    while True:
+        try:
+            value = float(input(prompt))
+
+            if min_value <= value <= max_value:
+                return value
+            
+            print(f"Enter a value between {min_value} and {max_value}.")
+
+        except ValueError:
+            print(f"Please Enter a Valid Input")
+
+def get_str(prompt, error_message="Input cannot be empty."):
+    while True:
+            value = input(prompt).strip()
+
+            if value:
+                return value
+            
+            print(error_message)
+
+def find_student():
+    student_id = int(input("\nEnter Student ID: "))
+
+    if student_id not in students:
+        print("\nStudent not found!")
+        return None
+    
+    print("\nStudent Found!")
+    display_student(student_id, students[student_id])
+
+    return student_id
+
 def add_student(): 
-    #creating add_student() function
     student_id = int(input("\nEnter Student ID: "))
 
     if student_id in students: 
-        #checking whether the entered ID already exists in the dictionary
         print("\nStudent ID already exists!")
         return
-    
-    #creating variables to take the values for our dictionary
-    while True:
-        name = input("Enter Name: ").strip()
 
-        if name:
-            break
-
-        print("Name cannot be empty.")
-
-    while True:
-        try:
-            age = int(input("Enter Age: "))
-            if 1 <= age <= 120:
-                break
-            print("Age must be between 1 and 120!")
-        except ValueError:
-            print("Please Enter a Valid Age!")
-
-    while True:
-        stream = input("Enter Stream: ").strip()
-
-        if stream:
-            break
-
-        print("Stream cannot be empty.")
-
-    while True:
-        branch = input("Enter Branch: ").strip()
-
-        if branch:
-            break
-
-        print("Branch cannot be empty.")
-
-    while True:
-        try:
-            year = int(input("Enter Year: "))
-            if 1 <= year <= 6:
-                break
-            print("Year must be between 1 and 6!")
-        except ValueError:
-            print("Please Enter a Valid Year!")
-
-    while True:
-        try:
-            sem = int(input("Enter Sem: "))
-            if 1 <= sem <= 12:
-                break
-            print("Sem must be between 1 and 12!")
-        except ValueError:
-            print("Please Enter a Valid Sem!")
-
-    while True:
-        try:
-            fees = float(input("Enter Sem Fees: "))
-            if 0 <= fees <= 1000000:
-                break
-            print("Year must be between 0 and 1000000!")
-        except ValueError:
-            print("Please Enter a Sem Fees!")
+    name = get_str("Enter Name: ", "Name cannot be Empty!")
+    age = get_int("Enter Age: ", 1, 120)
+    stream = get_str("Enter Stream: ", "Stream cannot be Empty!")
+    branch = get_str("Enter Branch: ", "Branch cannot be Empty!")
+    year = get_int("Enter Year: ", 1, 5)
+    sem = get_int("Enter Sem: ", 1, 10)
+    fees = get_float("Enter Sem Fees: ", 0, 1000000)
 
     students[student_id] = {
-        #assigning obtained values to our dictionary
         "Name": name,
         "Age": age,
         "Stream": stream,
@@ -111,14 +101,10 @@ def add_student():
     print("\nStudent added successfully!")
 
 def add_marks():
-    student_id = int(input("\nEnter Student ID: "))
+    student_id = find_student()
 
-    if student_id not in students:
-        print("\nStudent Not Found!")
+    if student_id is None:
         return
-    
-    print("\nStudent Found!")
-    display_student(student_id, students[student_id])
 
     while True:
         subject = input("\nEnter Subject Name (or type 'Submit' to finish): ").strip().upper()
@@ -131,30 +117,8 @@ def add_marks():
             print("Use Update Record to Modify It!")
             continue
 
-        while True:
-            try:
-                point = int(input(f"Enter Grade Point for {subject}: "))
-
-                if 0 <= point <= 10:
-                    break
-
-                print("Grade Point must be between 0 and 10.")
-
-            except ValueError:
-                print("Please Enter a Valid Grade Point!")
-        
-        while True:
-            try:
-                credit = float(input(f"Enter Credit for {subject}: "))
-
-                if 1 <= credit <= 5:
-                    break
-
-                print("Credit must be between 1 and 5.")
-
-            except ValueError:
-                print("Please Enter a Valid Credit.")
-
+        point = get_int(f"Enter Grade Point for {subject}: ", 0, 10)
+        credit = get_float(f"Enter Credit for {subject}: ", 0, 5)
         credit_points = point*credit
 
         students[student_id]["Subjects"][subject] = {
@@ -176,28 +140,25 @@ def display_student(student_id, details):
     print(f"Year      : {details['Year']}")
     print(f"Sem       : {details['Sem']}")
     print(f"Sem Fees  : {details['Sem Fees']}")
-    print("Subjects: ")
+    print("\nSubjects: ")
+    print("-" * 55)
+    print(f"{'Subject':15}{'Point':>10}{'Credit':>10}{'Cr.Points':>15}")
+    #they reserve 15, 10, 10, 15 spaces each for a column
+    print("-" * 55)
 
     if details["Subjects"]:
         for subject, info in details["Subjects"].items():
             print(
-                    f"  {subject}: "
-                    f"Grade Point = {info['Grade Point']}, "
-                    f"Credit = {info['Credit']}, "
-                    f"Credit Points = {info['Credit Points']}"
-                  )
+                f"{subject:15}"
+                f"{info['Grade Point']:>10}"
+                f"{info['Credit']:>10}"
+                f"{info['Credit Points']:>15}"
+            )
 
     else:
         print("  No Subjects Added Yet!")
 
-    print("-" * 33)
-#we are creating a new function (helper function) to avoid code reuse
-
-"""
-- details is simply the dictionary for one student at a time.
-- if details["Marks"] is non-empty(True) then execute, else return False.
-- .items() returns both the key and the value of every item in the temporary dictionary for each iteration of the loop and then print it in the {subject}: {credit_points} format
-"""
+    print("-" * 55)
 
 def update_marks(student_id, details):
     if not details["Subjects"]:
@@ -226,14 +187,14 @@ def update_marks(student_id, details):
             print("\nSubject updated successfully!")
 
         elif choice == "2":
-            new_point = int(input("Enter New Grade Point: "))
+            new_point = get_int("Enter New Grade Point: ", 0, 10)
             details["Subjects"][subject]["Grade Point"] = new_point
             credit = details["Subjects"][subject]["Credit"]
             details["Subjects"][subject]["Credit Points"] = new_point * credit
             print("\nGrade Point updated successfully!")
 
         elif choice == "3":
-            new_credit = float(input("Enter New Credit: "))
+            new_credit = get_float("Enter New Credit: ", 0, 5)
             details["Subjects"][subject]["Credit"] = new_credit
             point = details["Subjects"][subject]["Grade Point"]
             details["Subjects"][subject]["Credit Points"] = point * new_credit
@@ -250,7 +211,6 @@ def update_marks(student_id, details):
 
 def view_students():
     if not students:
-        #checks if the dictionary is empty
         print("\nNo Student Records Found!")
         return
     
@@ -271,15 +231,10 @@ def search_student():
         print("\nStudent not found!")
 
 def update_record():
-    student_id = int(input("\nEnter Student ID to Update: "))
+    student_id = find_student()
 
-    if student_id not in students:
-        print("\nStudent not found!")
-        print("\nBack to Main Menu")
+    if student_id is None:
         return
-    
-    print("\nStudent Found!")
-    display_student(student_id, students[student_id])
 
     while True:
         print("\nWhat would you like to Update?")
@@ -296,31 +251,31 @@ def update_record():
         choice = input("\nEnter Your Choice: ")
 
         if choice == "1":
-            students[student_id]["Name"] = input("Enter New Name: ")
+            students[student_id]["Name"] = get_str("Enter New Name: ", "Name cannot be Empty!")
             print("Name updated successfully")
 
         elif choice == "2":
-            students[student_id]["Age"] = int(input("Enter New Age: "))
+            students[student_id]["Age"] = get_int("Enter New Age: ", 1, 120)
             print("Age updated successfully")
     
         elif choice == "3":
-            students[student_id]["Stream"] = input("Enter New Stream: ")
+            students[student_id]["Stream"] = get_str("Enter New Stream: ", "Stream cannot be Empty!")
             print("Stream updated successfully")
     
         elif choice == "4":
-            students[student_id]["Branch"] = input("Enter New Branch: ")
+            students[student_id]["Branch"] = get_str("Enter New Branch: ", "Branch cannot be Empty!")
             print("Branch updated successfully")
     
         elif choice == "5":
-            students[student_id]["Year"] = int(input("Enter New Year: "))
+            students[student_id]["Year"] = get_int("Enter New Year: ", 1, 5)
             print("Year updated successfully")
     
         elif choice == "6":
-            students[student_id]["Sem"] = int(input("Enter New Sem: "))
+            students[student_id]["Sem"] = get_int("Enter New Sem: ", 1, 10)
             print("Sem updated successfully")
 
         elif choice == "7":
-            students[student_id]["Sem Fees"] = float(input("Enter New Sem Fees: "))
+            students[student_id]["Sem Fees"] = get_float("Enter New Sem Fees: ", 1, 1000000)
             print("Sem Fees updated successfully")
 
         elif choice == "8":
@@ -339,14 +294,10 @@ def update_record():
         display_student(student_id, students[student_id])
 
 def delete_record():
-    student_id = int(input("\nEnter Student ID to Delete: "))
+    student_id = find_student()
 
-    if student_id not in students:
-        print("\nStudent Not Found!")
+    if student_id is None:
         return
-    
-    print("\nStudent Found!")
-    display_student(student_id, students[student_id])
 
     while True:
         confirm = input("\nAre you sure you want to DELETE this record? (Y/N): ").strip().upper()
