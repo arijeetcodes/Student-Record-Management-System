@@ -58,8 +58,8 @@ def get_str(prompt, error_message="Input cannot be empty."):
             
             print(error_message)
 
-def find_student():
-    student_id = int(input("\nEnter Student ID: "))
+def search_student():
+    student_id = get_int("\nEnter Student ID: ", 1, 1000000000000000)
 
     if student_id not in students:
         print("\nStudent not found!")
@@ -71,7 +71,7 @@ def find_student():
     return student_id
 
 def add_student(): 
-    student_id = int(input("\nEnter Student ID: "))
+    student_id = get_int("\nEnter Student ID: ", 1, 1000000000000000)
 
     if student_id in students: 
         print("\nStudent ID already exists!")
@@ -100,8 +100,19 @@ def add_student():
 
     print("\nStudent added successfully!")
 
+def get_letter_grade(point):
+    grades = {
+        10: "O",
+        9: "A",
+        8: "B",
+        7: "C",
+        6: "D",
+        5: "Pass"
+    }
+    return grades.get(point, "Fail")
+
 def add_marks():
-    student_id = find_student()
+    student_id = search_student()
 
     if student_id is None:
         return
@@ -118,10 +129,12 @@ def add_marks():
             continue
 
         point = get_int(f"Enter Grade Point for {subject}: ", 0, 10)
+        grade = get_letter_grade(point)
         credit = get_float(f"Enter Credit for {subject}: ", 0, 5)
         credit_points = point*credit
 
         students[student_id]["Subjects"][subject] = {
+            "Letter Grade": grade,
             "Grade Point": point,
             "Credit": credit,
             "Credit Points": credit_points
@@ -141,15 +154,16 @@ def display_student(student_id, details):
     print(f"Sem       : {details['Sem']}")
     print(f"Sem Fees  : {details['Sem Fees']}")
     print("\nSubjects: ")
-    print("-" * 55)
-    print(f"{'Subject':15}{'Point':>10}{'Credit':>10}{'Cr.Points':>15}")
+    print("-" * 60)
+    print(f"{'Subject':15}{'Grade':>10}{'Point':>10}{'Credit':>10}{'Cr.Points':>15}")
     #they reserve 15, 10, 10, 15 spaces each for a column
-    print("-" * 55)
+    print("-" * 60)
 
     if details["Subjects"]:
         for subject, info in details["Subjects"].items():
             print(
                 f"{subject:15}"
+                f"{info['Letter Grade']:>10}"
                 f"{info['Grade Point']:>10}"
                 f"{info['Credit']:>10}"
                 f"{info['Credit Points']:>15}"
@@ -158,7 +172,7 @@ def display_student(student_id, details):
     else:
         print("  No Subjects Added Yet!")
 
-    print("-" * 55)
+    print("-" * 60)
 
 def update_marks(student_id, details):
     if not details["Subjects"]:
@@ -189,6 +203,7 @@ def update_marks(student_id, details):
         elif choice == "2":
             new_point = get_int("Enter New Grade Point: ", 0, 10)
             details["Subjects"][subject]["Grade Point"] = new_point
+            details["Subjects"][subject]["Letter Grade"] = get_letter_grade(new_point)
             credit = details["Subjects"][subject]["Credit"]
             details["Subjects"][subject]["Credit Points"] = new_point * credit
             print("\nGrade Point updated successfully!")
@@ -221,17 +236,8 @@ def view_students():
     for student_id, details in students.items():
         display_student(student_id, details)
 
-def search_student():
-    student_id = int(input("\nEnter Student ID to search: "))
-
-    if student_id in students:
-        print("\nStudent Found!")
-        display_student(student_id, students[student_id])
-    else:
-        print("\nStudent not found!")
-
 def update_record():
-    student_id = find_student()
+    student_id = search_student()
 
     if student_id is None:
         return
@@ -294,7 +300,7 @@ def update_record():
         display_student(student_id, students[student_id])
 
 def delete_record():
-    student_id = find_student()
+    student_id = search_student()
 
     if student_id is None:
         return
