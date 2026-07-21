@@ -82,8 +82,10 @@ def add_student():
     stream = get_str("Enter Stream: ", "Stream cannot be Empty!")
     branch = get_str("Enter Branch: ", "Branch cannot be Empty!")
     year = get_int("Enter Year: ", 1, 5)
-    sem = get_int("Enter Sem: ", 1, 10)
-    fees = get_float("Enter Sem Fees: ", 0, 1000000)
+    sem = get_int("Enter Semester: ", 1, 10)
+    sec = get_str("Enter Section: ", "Section cannot be Empty!")
+    clss = (f"{stream} {branch} {year}{sec}")
+    fees = get_float("Enter Semester Fees: ", 0, 1000000)
 
     students[student_id] = {
         "Name": name,
@@ -91,8 +93,10 @@ def add_student():
         "Stream": stream,
         "Branch": branch,
         "Year": year,
-        "Sem": sem,
-        "Sem Fees": fees,
+        "Semester": sem,
+        "Section": sec,
+        "Class": clss,
+        "Semester Fees": fees,
         "Subjects": {}
     }
 
@@ -145,14 +149,16 @@ def add_marks():
     print("\nCredit Points Added Successfully!")
 
 def display_student(student_id, details):
-    print(f"\nStudent ID: {student_id}")
-    print(f"Name      : {details['Name']}")
-    print(f"Age       : {details['Age']}")
-    print(f"Stream    : {details['Stream']}")
-    print(f"Branch    : {details['Branch']}")
-    print(f"Year      : {details['Year']}")
-    print(f"Sem       : {details['Sem']}")
-    print(f"Sem Fees  : {details['Sem Fees']}")
+    print(f"\nStudent ID   : {student_id}")
+    print(f"Name         : {details['Name']}")
+    print(f"Age          : {details['Age']}")
+    print(f"Stream       : {details['Stream']}")
+    print(f"Branch       : {details['Branch']}")
+    print(f"Year         : {details['Year']}")
+    print(f"Semester     : {details['Semester']}")
+    print(f"Section      : {details['Section']}")
+    print(f"Class        : {details['Class']}")
+    print(f"Semester Fees: {details['Semester Fees']}")
     print("\nSubjects: ")
     print("-" * 60)
     print(f"{'Subject':15}{'Grade':>10}{'Point':>10}{'Credit':>10}{'Cr.Points':>15}")
@@ -236,6 +242,14 @@ def view_students():
     for student_id, details in students.items():
         display_student(student_id, details)
 
+def update_class(student_id):
+    students[student_id]["Class"] = (
+        f"{students[student_id]['Stream']} "
+        f"{students[student_id]['Branch']} "
+        f"{students[student_id]['Year']}"
+        f"{students[student_id]['Section']}"
+    )
+
 def update_record():
     student_id = search_student()
 
@@ -249,10 +263,11 @@ def update_record():
         print("3. Stream")
         print("4. Branch")
         print("5. Year")
-        print("6. Sem")
-        print("7. Sem Fees")
-        print("8. Marks")
-        print("9. Exit")
+        print("6. Semester")
+        print("7. Section")
+        print("8. Semester Fees")
+        print("9. Marks")
+        print("10. Exit")
 
         choice = input("\nEnter Your Choice: ")
 
@@ -266,28 +281,36 @@ def update_record():
     
         elif choice == "3":
             students[student_id]["Stream"] = get_str("Enter New Stream: ", "Stream cannot be Empty!")
+            update_class(student_id)
             print("Stream updated successfully")
     
         elif choice == "4":
             students[student_id]["Branch"] = get_str("Enter New Branch: ", "Branch cannot be Empty!")
+            update_class(student_id)
             print("Branch updated successfully")
     
         elif choice == "5":
             students[student_id]["Year"] = get_int("Enter New Year: ", 1, 5)
+            update_class(student_id)
             print("Year updated successfully")
     
         elif choice == "6":
-            students[student_id]["Sem"] = get_int("Enter New Sem: ", 1, 10)
-            print("Sem updated successfully")
+            students[student_id]["Semester"] = get_int("Enter New Semester: ", 1, 10)
+            print("Semester updated successfully")
 
         elif choice == "7":
-            students[student_id]["Sem Fees"] = get_float("Enter New Sem Fees: ", 1, 1000000)
-            print("Sem Fees updated successfully")
+            students[student_id]["Section"] = get_str("Enter New Section: ", "Section cannot be Empty!")
+            update_class(student_id)
+            print("Section updated successfully")
 
         elif choice == "8":
-            update_marks(student_id, students[student_id])
+            students[student_id]["Semester Fees"] = get_float("Enter New Semester Fees: ", 1, 1000000)
+            print("Semester Fees updated successfully")
 
         elif choice == "9":
+            update_marks(student_id, students[student_id])
+
+        elif choice == "10":
             print("\nUpdate Cancelled")
             print("Back to Main Menu")
             return
