@@ -65,7 +65,8 @@ def search_student():
         print("\nStudent not found!")
         return None
     
-    print("\nStudent Found!")
+    print("\nStudent Found!\n")
+    print("-" * 33)
     display_student(student_id, students[student_id])
 
     return student_id
@@ -97,56 +98,12 @@ def add_student():
         "Section": sec,
         "Class": clss,
         "Semester Fees": fees,
-        "Subjects": {}
     }
 
     save_data()
 
     print("\nStudent added successfully!")
 
-def get_letter_grade(point):
-    grades = {
-        10: "O",
-        9: "A",
-        8: "B",
-        7: "C",
-        6: "D",
-        5: "Pass"
-    }
-    return grades.get(point, "Fail")
-
-def add_marks():
-    student_id = search_student()
-
-    if student_id is None:
-        return
-
-    while True:
-        subject = input("\nEnter Subject Name (or type 'Submit' to finish): ").strip().upper()
-
-        if subject == "SUBMIT":
-            break
-
-        if subject in students[student_id]["Subjects"]:
-            print(f"\n{subject} already exists!")
-            print("Use Update Record to Modify It!")
-            continue
-
-        point = get_int(f"Enter Grade Point for {subject}: ", 0, 10)
-        grade = get_letter_grade(point)
-        credit = get_float(f"Enter Credit for {subject}: ", 0, 5)
-        credit_points = point*credit
-
-        students[student_id]["Subjects"][subject] = {
-            "Letter Grade": grade,
-            "Grade Point": point,
-            "Credit": credit,
-            "Credit Points": credit_points
-        }
-    
-    save_data()
-
-    print("\nCredit Points Added Successfully!")
 
 def display_student(student_id, details):
     print(f"\nStudent ID   : {student_id}")
@@ -159,76 +116,7 @@ def display_student(student_id, details):
     print(f"Section      : {details['Section']}")
     print(f"Class        : {details['Class']}")
     print(f"Semester Fees: {details['Semester Fees']}")
-    print("\nSubjects: ")
-    print("-" * 60)
-    print(f"{'Subject':15}{'Grade':>10}{'Point':>10}{'Credit':>10}{'Cr.Points':>15}")
-    #they reserve 15, 10, 10, 15 spaces each for a column
-    print("-" * 60)
-
-    if details["Subjects"]:
-        for subject, info in details["Subjects"].items():
-            print(
-                f"{subject:15}"
-                f"{info['Letter Grade']:>10}"
-                f"{info['Grade Point']:>10}"
-                f"{info['Credit']:>10}"
-                f"{info['Credit Points']:>15}"
-            )
-
-    else:
-        print("  No Subjects Added Yet!")
-
-    print("-" * 60)
-
-def update_marks(student_id, details):
-    if not details["Subjects"]:
-        print("\nNo Subjects added yet!")
-        return
-    
-    subject = input("\nEnter Subject Name to Update: ").strip().upper()
-
-    if subject not in details["Subjects"]:
-        print("\nSubject not found!")
-        return
-    
-    while True:
-        print("\nWhat would you like to Update?")
-        print("1. Subject Name")
-        print("2. Grade Point")
-        print("3. Credit")
-        print("4. Back to Update Menu")
-
-        choice = input("\nEnter Your Choice: ")
-
-        if choice == "1":
-            new_subject = input("Enter New Subject Name: ").strip().upper()
-            details["Subjects"][new_subject] = details["Subjects"].pop(subject)
-            subject = new_subject
-            print("\nSubject updated successfully!")
-
-        elif choice == "2":
-            new_point = get_int("Enter New Grade Point: ", 0, 10)
-            details["Subjects"][subject]["Grade Point"] = new_point
-            details["Subjects"][subject]["Letter Grade"] = get_letter_grade(new_point)
-            credit = details["Subjects"][subject]["Credit"]
-            details["Subjects"][subject]["Credit Points"] = new_point * credit
-            print("\nGrade Point updated successfully!")
-
-        elif choice == "3":
-            new_credit = get_float("Enter New Credit: ", 0, 5)
-            details["Subjects"][subject]["Credit"] = new_credit
-            point = details["Subjects"][subject]["Grade Point"]
-            details["Subjects"][subject]["Credit Points"] = point * new_credit
-            print("\nCredit updated successfully!")
-
-        elif choice == "4":
-            print("\nBack to Update Menu")
-            break
-
-        else:
-            print("\nInvalid choice! Please Try Again!")
-
-        save_data()
+    print("-" * 33)
 
 def view_students():
     if not students:
@@ -266,8 +154,7 @@ def update_record():
         print("6. Semester")
         print("7. Section")
         print("8. Semester Fees")
-        print("9. Marks")
-        print("10. Exit")
+        print("9. Exit")
 
         choice = input("\nEnter Your Choice: ")
 
@@ -308,9 +195,6 @@ def update_record():
             print("Semester Fees updated successfully")
 
         elif choice == "9":
-            update_marks(student_id, students[student_id])
-
-        elif choice == "10":
             print("\nUpdate Cancelled")
             print("Back to Main Menu")
             return
@@ -353,8 +237,7 @@ def menu():
         print("3. Search Student")
         print("4. Update Record")
         print("5. Delete Record")
-        print("6. Add Marks")
-        print("7. Exit")
+        print("6. Exit")
 
         choice = input("\nEnter Your Choice: ")
 
@@ -372,11 +255,8 @@ def menu():
 
         elif choice == "5":
             delete_record()
-
-        elif choice == "6":
-            add_marks()
         
-        elif choice == "7":
+        elif choice == "6":
             print("\nThank You for using Student Record Management System!\n")
             break
         
